@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Noor 💖</title>
+  <meta name="description" content="A special little world made just for Noor." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ========== CURSOR HEARTS ========== -->
+  <div id="cursor-heart" class="cursor-heart">💗</div>
+
+  <!-- ========== FLOATING PARTICLES BG ========== -->
+  <div id="bg-particles" class="bg-particles"></div>
+  <div id="bg-hearts" class="bg-hearts"></div>
+
+  <!-- ========== AUDIO ========== -->
+  <audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg" />
+  </audio>
+  <button id="muteBtn" class="mute-btn" onclick="toggleMusic()" title="Toggle Music">🎵</button>
+  <button id="themeBtn" class="theme-btn" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
+
+  <!-- ========================================
+     PAGE 1: LOADING SCREEN
+     ======================================== -->
+  <div id="page-loading" class="page active">
+    <div class="loading-content">
+      <div class="loading-heart-container">
+        <div class="loading-heart">💖</div>
+        <div class="loading-ring ring1"></div>
+        <div class="loading-ring ring2"></div>
+        <div class="loading-ring ring3"></div>
+      </div>
+      <h2 class="loading-text">Preparing something special for Noor</h2>
+      <div class="loading-dots"><span></span><span></span><span></span></div>
+      <div class="loading-bar-wrap">
+        <div class="loading-bar" id="loadingBar"></div>
+      </div>
+      <p class="loading-sub">❤️ Just a moment...</p>
+    </div>
+  </div>
+
+  <!-- ========================================
+     PAGE 2: WELCOME
+     ======================================== -->
+  <div id="page-welcome" class="page">
+    <div class="welcome-content glass-card">
+      <div class="welcome-emoji-row">
+        <span class="float-em">🌸</span>
+        <span class="float-em delay1">💖</span>
+        <span class="float-em delay2">✨</span>
+        <span class="float-em delay3">🦋</span>
+        <span class="float-em delay1">🌙</span>
+      </div>
+      <h1 class="welcome-title">Dear Noor 💖</h1>
+      <p class="welcome-subtitle">I made this little world just for you.</p>
+      <div class="welcome-divider">
+        <span>✿</span><span>❀</span><span>✿</span>
+      </div>
+      <button class="btn-start pulse-glow" onclick="goToPage('page-question')">
+        <span>Enter My World</span>
+        <span class="btn-icon">💕</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================
+     PAGE 3: FUNNY QUESTION
+     ======================================== -->
+  <div id="page-question" class="page">
+    <div class="question-content glass-card" style="position:relative;overflow:visible;">
+      <div class="question-emoji">🥺</div>
+      <h2 class="question-title">Will you give me 2 minutes of your precious time?</h2>
+      <p class="question-subtitle">Pretty please? 🌸</p>
+      <div class="question-buttons">
+        <button id="yesBtn" class="btn-yes" onclick="handleYes()">
+          YES 💕
+        </button>
+        <button id="noBtn" class="btn-no" onmouseover="runAway(event)" onclick="runAway(event)"
+          ontouchstart="runAway(event)">
+          NO 😤
+        </button>
+      </div>
+      <div id="funnyMsg" class="funny-message"></div>
+    </div>
+  </div>
+
+  <!-- ========================================
+     PAGE 4: EMOTIONAL LETTER
+     ======================================== -->
+  <div id="page-letter" class="page">
+    <div class="letter-container glass-card">
+      <div class="letter-header">
+        <span class="letter-rose">🌹</span>
+        <h2 class="letter-title">A Letter For You</h2>
+        <span class="letter-rose">🌹</span>
+      </div>
+      <div class="letter-body" id="letterBody"></div>
+      <div class="letter-footer" id="letterFooter" style="display:none;">
+        <button class="btn-next pulse-glow" onclick="goToPage('page-gallery')">
+          See My Favorite Photos 📷 💕
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================
+     PAGE 5: GALLERY
+     ======================================== -->
+  <div id="page-gallery" class="page">
+    <div class="section-header">
+      <h2 class="section-title">My Favorite Person 💕</h2>
+      <p class="section-sub">Queen Noor 👑 — Every photo is a treasure</p>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+    <div class="gallery-nav">
+      <button class="btn-next pulse-glow" onclick="goToPage('page-reasons')">
+        Why I Like You 💖
+      </button>
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+      <div class="lightbox-inner">
+        <img id="lightboxImg" src="" alt="Noor" />
+        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================
+     PAGE 6: REASONS
+     ======================================== -->
+  <div id="page-reasons" class="page">
+    <div class="section-header">
+      <h2 class="section-title">Reasons Why I Like You ✨</h2>
+      <p class="section-sub">There are too many, but here are some 💕</p>
+    </div>
+    <div class="reasons-grid" id="reasonsGrid"></div>
+    <div class="gallery-nav">
+      <button class="btn-next pulse-glow" onclick="goToPage('page-pickup')">
+        Something Funny 😏
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================
+     PAGE 7: PICKUP LINE GENERATOR
+     ======================================== -->
+  <div id="page-pickup" class="page">
+    <div class="pickup-content glass-card">
+      <div class="pickup-emoji">😏</div>
+      <h2 class="pickup-title">Cheesy Line Generator</h2>
+      <p class="pickup-sub">Special edition for Noor only 🥺</p>
+      <div class="pickup-display" id="pickupDisplay">
+        <span class="pickup-line-text">Click the button to reveal a secret 💌</span>
+      </div>
+      <button class="btn-pickup pulse-glow" onclick="showPickupLine()">
+        Click Me Noor 😏
+      </button>
+      <div class="pickup-counter">Lines revealed: <span id="lineCount">0</span></div>
+      <div class="gallery-nav" style="margin-top:2rem;">
+        <button class="btn-next" onclick="goToPage('page-activities')">
+          Fun Activities 🎮 💕
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================
+     PAGE 8: ACTIVITIES
+     ======================================== -->
+  <div id="page-activities" class="page">
+    <div class="section-header">
+      <h2 class="section-title">Fun Zone 🎮</h2>
+      <p class="section-sub">Just for you, Noor 💕</p>
+    </div>
+    <div class="activities-grid">
+      <div class="activity-card glass-card" onclick="openActivity('catch')">
+        <div class="activity-icon">❤️</div>
+        <h3>Catch The Heart</h3>
+        <p>Can you catch all the hearts?</p>
+      </div>
+      <div class="activity-card glass-card" onclick="openActivity('kiss')">
+        <div class="activity-icon">😘</div>
+        <h3>Find The Kiss</h3>
+        <p>Find the hidden kiss!</p>
+      </div>
+      <div class="activity-card glass-card" onclick="openActivity('balloon')">
+        <div class="activity-icon">🎈</div>
+        <h3>Pop The Balloons</h3>
+        <p>Pop all the balloons!</p>
+      </div>
+      <div class="activity-card glass-card" onclick="openActivity('teddy')">
+        <div class="activity-icon">🧸</div>
+        <h3>Feed The Teddy</h3>
+        <p>Hungry teddy needs food!</p>
+      </div>
+      <div class="activity-card glass-card" onclick="openActivity('quiz')">
+        <div class="activity-icon">💡</div>
+        <h3>Memory Quiz</h3>
+        <p>How well do you know us?</p>
+      </div>
+      <div class="activity-card glass-card" onclick="openActivity('wheel')">
+        <div class="activity-icon">🎡</div>
+        <h3>Spin The Love Wheel</h3>
+        <p>Spin for a surprise!</p>
+      </div>
+      <div class="activity-card glass-card" onclick="openActivity('diary')">
+        <div class="activity-icon">📖</div>
+        <h3>Secret Love Diary</h3>
+        <p>Open my hidden diary! 🥺</p>
+      </div>
+      <div class="activity-card glass-card" onclick="openActivity('sticker')">
+        <div class="activity-icon">🎨</div>
+        <h3>Sticker Board</h3>
+        <p>Decorate with cute stickers!</p>
+      </div>
+      <div class="activity-card glass-card" onclick="openActivity('promise')">
+        <div class="activity-icon">🫙</div>
+        <h3>Promise Jar</h3>
+        <p>Shake for my promises! 💕</p>
+      </div>
+    </div>
+
+    <!-- Activity Modals -->
+    <div id="activityModal" class="activity-modal" style="display:none;">
+      <div class="activity-modal-inner glass-card">
+        <button class="activity-close" onclick="closeActivity()">✕</button>
+        <div id="activityContent"></div>
+      </div>
+    </div>
+
+    <div class="gallery-nav" style="margin-top:2rem;">
+      <button class="btn-next pulse-glow" onclick="goToPage('page-apology')">
+        My Apology 💔
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================
+     PAGE 9: APOLOGY ZONE
+     ======================================== -->
+  <div id="page-apology" class="page">
+    <div class="section-header">
+      <h2 class="section-title">I'm So Sorry, Noor 💔</h2>
+      <p class="section-sub">From the bottom of my heart 🥺</p>
+    </div>
+    <div class="apology-text-section glass-card">
+      <p class="apology-text">"I'm sorry for every moment I made you sad."</p>
+      <p class="apology-text">"I never wanted to hurt you."</p>
+      <p class="apology-text">"Please don't stay angry for too long 🥺"</p>
+    </div>
+    <div class="apology-gifs" id="apologyGifs"></div>
+    <div id="tearCanvas" class="tear-canvas"></div>
+    <div class="gallery-nav" style="margin-top:2rem;">
+      <button class="btn-next pulse-glow" onclick="goToPage('page-final')">
+        One Last Thing 💖
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================
+     PAGE 10: FINAL PROPOSAL
+     ======================================== -->
+  <div id="page-final" class="page">
+    <div id="finalMain" class="final-content glass-card">
+      <div class="final-emoji-ring">
+        <span>💖</span><span>✨</span><span>🌸</span><span>💫</span><span>🦋</span>
+      </div>
+      <h1 class="final-title">Noor, can I keep annoying you forever?</h1>
+      <p class="final-sub">❤️ Think very carefully... 🥺</p>
+      <div class="final-buttons" style="position:relative;">
+        <button id="finalYes" class="btn-yes final-yes" onclick="handleFinalYes()">
+          YES 💕
+        </button>
+        <button id="finalNo" class="btn-no final-no" onmouseover="finalRunAway(event)" onclick="finalRunAway(event)"
+          ontouchstart="finalRunAway(event)">
+          NO 😤
+        </button>
+      </div>
+      <div id="finalFunnyMsg" class="funny-message"></div>
+    </div>
+
+    <div id="finalMessage" class="final-message-wrap" style="display:none;">
+      <div class="final-message-card glass-card">
+        <div class="final-celebrate-icons">
+          <span>🎉</span><span>💖</span><span>✨</span><span>🎊</span><span>💕</span>
+        </div>
+        <h1 class="final-yay">YAYYYYYY ❤️</h1>
+        <div class="final-message-text">
+          <p>Thank you for staying.</p>
+          <p>You are <strong>cute</strong>.</p>
+          <p>You are <strong>amazing</strong>.</p>
+          <p>You are <strong>precious</strong>.</p>
+          <p>You are my favorite notification.</p>
+          <p>You are my favorite person.</p>
+          <p>And no matter what happens,</p>
+          <p>I'll always be grateful that I got to know you.</p>
+          <p class="final-love">Love you Noor 💖</p>
+          <button class="btn-next pulse-glow" style="margin-top: 1.5rem;" onclick="goToPage('page-you-and-me')">
+            Our Special Gallery 💑 💕
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================
+     PAGE 11: ARAFATH ❤️ NOOR (REDESIGNED)
+     ======================================== -->
+  <div id="page-you-and-me" class="page">
+
+    <!-- Hero Banner -->
+    <div class="ym-hero">
+      <div class="ym-hearts-row">
+        <span class="ym-float-em">🌸</span>
+        <span class="ym-float-em delay1">💖</span>
+        <span class="ym-float-em delay2">✨</span>
+        <span class="ym-float-em delay3">🦋</span>
+        <span class="ym-float-em delay1">🌙</span>
+      </div>
+      <h2 class="ym-title">
+        <span class="ym-name">Arafath</span>
+        <span class="ym-sign"> ❤️ </span>
+        <span class="ym-name">Noor</span>
+      </h2>
+      <p class="ym-tagline">Two imperfect people who are perfect together 🌸</p>
+    </div>
+
+    <!-- Love Quote Card -->
+    <div class="ym-quote-card glass-card">
+      <div class="ym-quote-icon">💬</div>
+      <p class="ym-quote-text" id="ymQuoteText">
+        "You are the reason I smile without any reason. The reason my day feels lighter and my heart feels fuller. I
+        don't need the whole world, Noor — I just need you."
+      </p>
+      <p class="ym-quote-author">— Arafath, with all his heart 💕</p>
+    </div>
+
+    <!-- Photo Grid -->
+    <div class="ym-section-label">
+      <span class="ym-section-line"></span>
+      <span class="ym-section-text">📷 Our future Moments Together</span>
+      <span class="ym-section-line"></span>
+    </div>
+
+    <div class="ym-photo-grid" id="youAndMeGrid"></div>
+
+    <!-- Love Compatibility Meter -->
+    <div class="ym-meter-card glass-card">
+      <div class="ym-meter-header">
+        <span class="ym-meter-icon">💑</span>
+        <h3 class="ym-meter-title">Our Love Compatibility</h3>
+        <span class="ym-meter-icon">💑</span>
+      </div>
+      <div class="ym-meter-track">
+        <div id="matchBar" class="ym-meter-fill"></div>
+        <span id="matchVal" class="ym-meter-val">0%</span>
+      </div>
+      <p id="matchText" class="ym-meter-text"></p>
+    </div>
+
+    <!-- Small sweet promises -->
+    <div class="ym-promises-grid">
+      <div class="ym-promise-chip glass-card">🌹 I'll always choose you</div>
+      <div class="ym-promise-chip glass-card">🌙 My favorite person</div>
+      <div class="ym-promise-chip glass-card">💌 Forever & always</div>
+      <div class="ym-promise-chip glass-card">✨ My whole heart</div>
+    </div>
+
+    <div class="gallery-nav" style="margin: 2rem 0 3rem;">
+      <button class="btn-start pulse-glow" onclick="resetToBeginning()">
+        Start Over 🌸 🔄
+      </button>
+    </div>
+  </div>
+
+  <!-- ========== CONFETTI CANVAS ========== -->
+  <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
